@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ♡</title>
+<style>
+:root{--pink:#f7b8ca;--rose:#d96f91;--deep:#8f4964;--cream:#fff8fa;--ink:#5e3d4a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+font-family:Georgia,'Times New Roman',serif;color:var(--ink);
+background:radial-gradient(circle at 15% 15%,#fff 0 7%,transparent 30%),
+linear-gradient(135deg,#ffe8ef,#f8c6d5 55%,#fff1f5)}
+.card{width:min(100%,440px);background:rgba(255,250,252,.94);border:1px solid #fff;
+border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 18px 55px #a94e6b25;
+position:relative;overflow:hidden}
+.card:before,.card:after{content:"♡";position:absolute;color:#f1b3c6;font-size:38px;opacity:.55}
+.card:before{top:12px;left:17px}.card:after{right:18px;bottom:8px}
+.sparkle{font-size:27px;margin-bottom:12px}
+h1{font-size:30px;line-height:1.2;font-weight:normal;margin:8px 0 14px;color:var(--deep)}
+p{font-size:16px;line-height:1.65;margin:10px 0 20px}
+button{border:0;border-radius:999px;padding:13px 28px;background:var(--rose);color:white;
+font-size:16px;letter-spacing:.4px;cursor:pointer;box-shadow:0 7px 18px #d96f9140;transition:.2s}
+button:hover{transform:translateY(-2px);background:#c85f82}
+input{width:100%;padding:14px 15px;margin:9px 0 16px;border:1px solid #efc1d0;
+border-radius:14px;background:#fff;color:var(--ink);font-size:16px;outline:none}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #f7b8ca55}
+label{display:block;text-align:left;font-size:14px;color:var(--deep);margin:5px 2px -5px}
+.hidden{display:none}
+.choices{display:flex;gap:12px;justify-content:center;margin-top:22px}
+.choices button{min-width:110px}
+.no{background:#d9a5b5}
+.letter{background:#fff7fa;border:1px solid #f4c9d6;border-radius:20px;padding:23px 19px;text-align:left;margin-top:18px}
+.letter p{margin:0 0 13px}
+.signoff{text-align:right;color:var(--deep);font-style:italic;margin-top:18px!important}
+.small{font-size:12px;color:#a77b8b;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="welcome">
+    <div class="sparkle">୨୧ ♡ ୨୧</div>
+    <h1>Someone has a surprise for you!</h1>
+    <p>A tiny little something, made just for you.</p>
+    <button onclick="show('birthday')">OPEN ♡</button>
+  </section>
+
+  <section id="birthday" class="hidden">
+    <div class="sparkle">🎀</div>
+    <h1>First things first...</h1>
+    <p>Enter your birthday date.</p>
+    <label for="birthdayDate">Your birthday</label>
+    <input id="birthdayDate" type="date">
+    <button onclick="nextBirthday()">CONTINUE ♡</button>
+  </section>
+
+  <section id="name" class="hidden">
+    <div class="sparkle">🌷</div>
+    <h1>And what should we call you?</h1>
+    <p>Enter your name below.</p>
+    <input id="personName" type="text" placeholder="Your name" maxlength="35">
+    <button onclick="nextName()">NEXT ♡</button>
+  </section>
+
+  <section id="question" class="hidden">
+    <div class="sparkle">💗</div>
+    <h1 id="helloName">One little question...</h1>
+    <p>Do you love someone?</p>
+    <div class="choices">
+      <button onclick="answerYes()">YES ♡</button>
+      <button class="no" onclick="answerNo()">NO</button>
+    </div>
+  </section>
+
+  <section id="yesPage" class="hidden">
+    <div class="sparkle">💌</div>
+    <h1>A little message for you</h1>
+    <p id="intro"></p>
+    <article class="letter">
+      <p>Some people make ordinary days feel a little more special, just by being themselves. And you are one of those people.</p>
+      <p>I hope you never forget how appreciated you are. Your smile, your little ways, and all the small things that make you <em>you</em> mean more than words can explain.</p>
+      <p>This is just a tiny reminder that someone is thinking of you and wanted to make you smile today. No big reason, no special occasion — just because you deserve a little happiness.</p>
+      <p>Keep being your lovely self. May life always give you reasons to smile. ♡</p>
+      <p class="signoff">With lots of love,<br>Someone who cares about you ♡</p>
+    </article>
+    <p class="small">A little surprise, just for you. ♡</p>
+  </section>
+
+  <section id="noPage" class="hidden">
+    <div class="sparkle">🌸</div>
+    <h1>That's perfectly okay!</h1>
+    <p>Some surprises are simply here to make you smile. You are still special. ♡</p>
+    <button onclick="show('welcome')">START AGAIN</button>
+  </section>
+</main>
+<script>
+function show(id){
+  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+function nextBirthday(){
+  const d=document.getElementById('birthdayDate').value;
+  if(!d){alert('Please enter your birthday date ♡');return;}
+  show('name');
+}
+function nextName(){
+  const n=document.getElementById('personName').value.trim();
+  if(!n){alert('Please enter your name ♡');return;}
+  document.getElementById('helloName').textContent='Hey, '+n+'...';
+  show('question');
+}
+function answerYes(){
+  const n=document.getElementById('personName').value.trim();
+  document.getElementById('intro').textContent='Well, '+n+' — the person you love has sent you a very sweet little surprise. Take a moment and read this. ♡';
+  show('yesPage');
+}
+function answerNo(){show('noPage');}
+</script>
+</body>
+</html>
